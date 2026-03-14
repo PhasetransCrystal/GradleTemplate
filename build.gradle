@@ -3,6 +3,9 @@ plugins {
     id 'maven-publish'
     id 'idea'
     alias libs.plugins.modDevGradleLegacy
+    alias libs.plugins.kotlinDevGradleLegacy
+    alias libs.plugins.lombokLegacy
+    alias libs.plugins.kotlinLombokLegacy
     alias libs.plugins.spotless
 }
 
@@ -38,7 +41,12 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 configurations {
-    runtimeClasspath.extendsFrom localRuntime
+    libraries
+    api.extendsFrom libraries
+
+    localImplementation
+    runtimeClasspath.extendsFrom localImplementation
+    compileOnly.extendsFrom localImplementation
 }
 
 jar{
