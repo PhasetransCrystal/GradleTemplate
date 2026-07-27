@@ -9,17 +9,25 @@ plugins {
     alias libs.plugins.spotless
 }
 
+allprojects {
+    group = 'net.ptcrys'
+}
+
+def buildDate = new Date()
+def dynamicVersion = "${String.format('%ty', buildDate)}.${buildDate.month + 1}.${buildDate.date}"
+ext.mod_version = dynamicVersion
+version = dynamicVersion
+group = mod_group_id
+
 tasks.named('wrapper', Wrapper).configure {
     distributionType = Wrapper.DistributionType.BIN
 }
-
-version = mod_version
-group = mod_group_id
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // 包含数据生成器生成的资源.
 sourceSets.main.resources { srcDir 'src/generated/resources' }
+sourceSets.main.kotlin { srcDir("src/main/java") }
 
 apply from: "$projectDir/gradle/scripts/moddevgradle.gradle"
 apply from: "$projectDir/dependencies.gradle"
@@ -66,7 +74,12 @@ publishing {
     }
     repositories {
         maven {
-            url "file://${project.projectDir}/repo"
+            name = "PtcrysReleases"
+            url = uri("https://maven.ptcrys.net/releases")
+            credentials {
+                username = project.findProperty('ptcrysUsername')
+                password = project.findProperty('ptcrysPassword')
+            }
         }
     }
 }
