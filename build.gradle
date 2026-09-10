@@ -79,12 +79,23 @@ publishing {
         }
     }
     repositories {
-        maven {
-            name = "PtcrysReleases"
-            url = uri("https://maven.ptcrys.net/releases")
-            credentials {
-                username = project.findProperty('ptcrysUsername')
-                password = project.findProperty('ptcrysPassword')
+        if (isRelease) {
+            maven {
+                name = "PtcrysReleases"
+                url = uri("https://maven.ptcrys.net/releases")
+                credentials {
+                    username = project.findProperty('ptcrysUsername')
+                    password = project.findProperty('ptcrysPassword')
+                }
+            }
+        } else {
+            maven {
+                name = "PtcrysSnapshots"
+                url = uri("https://maven.ptcrys.net/snapshots")
+                credentials {
+                    username = project.findProperty('ptcrysUsername')
+                    password = project.findProperty('ptcrysPassword')
+                }
             }
         }
     }
