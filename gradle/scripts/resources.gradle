@@ -19,8 +19,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
     from "src/main/templates"
     into "build/generated/sources/modMetadata"
 }
-// 将"generateModMetadata"的输出包含为构建的输入目录
-// 这适用于通过Gradle和IDE构建的情况。
+// Include the output of "generateModMetadata" as an input directory for the build
+// this works with both building through Gradle and the IDE.
 sourceSets.main.resources.srcDir generateModMetadata
-// 为避免手动运行"generateModMetadata"，使其在每次项目重新加载时运行
+// To avoid having to run "generateModMetadata" manually, make it run on every project reload
 neoForge.ideSyncTask generateModMetadata

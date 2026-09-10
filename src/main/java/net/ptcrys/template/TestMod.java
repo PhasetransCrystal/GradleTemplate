@@ -1,4 +1,4 @@
-package net.custom.template;
+package net.ptcrys.template;
 
 import net.neoforged.fml.common.Mod;
 
